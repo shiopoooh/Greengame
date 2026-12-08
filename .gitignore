@@ -1,0 +1,39 @@
+
+# Unity Generated Folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Unity Cache
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svclog
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+
+# Unity Crash Reports
+sysinfo.txt
+
+# Build Outputs
+*.apk
+*.aab
+*.app
+*.unitypackage
