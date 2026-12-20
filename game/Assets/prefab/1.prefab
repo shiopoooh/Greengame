@@ -216,15 +216,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "a\u3042"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cb7653bd8fa85414a9680e3df67c210c, type: 2}
-  m_sharedMaterial: {fileID: -7894737746826317005, guid: cb7653bd8fa85414a9680e3df67c210c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4a3dc9a924a9b43a5ba040455dcfbb23, type: 2}
+  m_sharedMaterial: {fileID: 4207602369754029514, guid: 4a3dc9a924a9b43a5ba040455dcfbb23, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4282944317
+  m_fontColor: {r: 0.23921569, g: 0.54509807, b: 0.28235295, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
