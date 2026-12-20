@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8288421575258027207
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4740055670397253004}
+  - component: {fileID: 8196773759465197245}
+  m_Layer: 0
+  m_Name: ItemDataManeger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4740055670397253004
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8288421575258027207}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 491.31253, y: 1310.5977, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8196773759465197245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8288421575258027207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d33798976a7e4125a6dda1dd79a9351, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDataManager
+  Item_number: 00000000
+  Item_0_number: 010101
+  Item_1_number: 01010101
+  Item_2_number: 0101010101
+  Item_0_name:
+  - "\u3042\u3042\u3042"
+  - "\u3046\u3046\u3046"
+  - "\u3044\u3044\u3044"
+  Item_1_name:
+  - aaa
+  - bbb
+  - ccc
+  - ddd
+  Item_2_name:
+  - AAA
+  - BBB
+  - CCC
+  - DDD
+  - EEE
+  Item_0_explanation:
+  - "\u3042\u3068\u306F"
+  - "\u3044\u3068\u306F"
+  - "\u3046\u3068\u306F"
+  Item_1_explanation:
+  - "a\u3068\u306F"
+  - "b\u3068\u306F"
+  - "c\u3068\u306F"
+  - "d\u3068\u306F"
+  Item_2_explanation:
+  - "A\u3068\u306F"
+  - "B\u3068\u306F"
+  - "C\u3068\u306F"
+  - "D\u3068\u306F"
+  - "E\u3068\u306F"
