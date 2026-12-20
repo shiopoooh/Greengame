@@ -66,14 +66,14 @@
         const loaderUrl = buildUrl + "/docs.loader.js";
         const config = {
             arguments: [],
-            dataUrl: buildUrl + "/docs.data.br",
-            frameworkUrl: buildUrl + "/docs.framework.js.br",
-            codeUrl: buildUrl + "/docs.wasm.br",
+            dataUrl: buildUrl + "/docs.data",
+            frameworkUrl: buildUrl + "/docs.framework.js",
+            codeUrl: buildUrl + "/docs.wasm",
             streamingAssetsUrl: "StreamingAssets",
             companyName: "DefaultCompany",
-        productName: { { { JSON.stringify(PRODUCT_NAME) } } },
-        productVersion: { { { JSON.stringify(PRODUCT_VERSION) } } },
-        showBanner: showUnityBanner
+            productName: "game",
+            productVersion: "1.0",
+            showBanner: showUnityBanner
         };
 
         function showUnityBanner(message, type) {

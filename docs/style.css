@@ -3,13 +3,13 @@
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-html,
-body {
+html, body {
+    margin: 0;
+    padding: 0;
     width: 100%;
     height: 100%;
-    margin: 0;
     overflow: hidden;
-    background: #15171a;
+    background: #000;
 }
 
 #unity-container {
@@ -17,13 +17,13 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
+    height: 100dvh; /* スマホのアドレスバーを除いた高さ */
 }
 
 #unity-canvas {
     display: block;
     width: 100%;
     height: 100%;
-    background: #15171a;
 }
 
 #unity-loading-bar {
