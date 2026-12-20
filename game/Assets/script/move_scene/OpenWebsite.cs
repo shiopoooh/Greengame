@@ -15,13 +15,4 @@ public class OpenWebsite : MonoBehaviour
     {
         Application.OpenURL(websiteURL);
     }
-
-    [SerializeField]
-    private string nextSceneName;
-
-    //次のシーンへ移動
-    public void NextScene()
-    {
-        SceneManager.LoadScene(nextSceneName);
-    }
 }

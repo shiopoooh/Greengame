@@ -6,7 +6,6 @@ using UnityEngine.EventSystems;
 
 public class back_scenebutton : MonoBehaviour
 {
-    [SerializeField]string sceneName;
     // Start is called before the first frame update
     private void Start()
     {
@@ -20,8 +19,6 @@ public class back_scenebutton : MonoBehaviour
     {
         // 現在のシーン名を保存する。
         Scene_Controller.CurrentSceneName();
-
-        SceneManager.LoadScene(sceneName);
     }
 
 // 戻るがクリックされたときに呼び出されるメソッド

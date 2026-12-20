@@ -1,30 +1,65 @@
-using UnityEngine;
 
+using UnityEngine;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(Button))]
 public class ItemVisibilityController : MonoBehaviour
 {
-    [SerializeField] private GameObject targetImage;
+    [SerializeField] private GameObject lock_image;
+
+    private int itemType;
     private int itemIndex;
 
-    public void SetItemIndex(int index)
+    // 詳細画面の管理スクリプト
+    private ItemDetailController detailController;
+
+    public void Initialize(int type, int index)
     {
+        itemType = type;
         itemIndex = index;
-        RefreshDisplay();
+
+        UpdateVisibility();
     }
 
-    public void RefreshDisplay()
+    private void Start()
     {
-        if (ScrollViewGenerator.instance == null
-            || ScrollViewGenerator.instance.item_check == null
-            || itemIndex >= ScrollViewGenerator.instance.item_check.Length)
+        // 非アクティブなオブジェクトも検索対象に含める
+        detailController = FindFirstObjectByType<ItemDetailController>(FindObjectsInactive.Include);
+
+        GetComponent<Button>().onClick.AddListener(OnButtonClick);
+    }
+
+    public void OnButtonClick()
+    {
+        if (detailController != null)
         {
-            return;
+            detailController.ShowItem(itemType, itemIndex);
+        }
+        else
+        {
+            Debug.LogError("ItemDetailControllerが見つかりません！");
+        }
+    }
+
+    private void UpdateVisibility()
+    {
+        bool discovered = false;
+
+        switch (itemType)
+        {
+            case 0:
+                discovered = ItemDataManager.instance.Item_0_number[itemIndex];
+                break;
+
+            case 1:
+                discovered = ItemDataManager.instance.Item_1_number[itemIndex];
+                break;
+
+            case 2:
+                discovered = ItemDataManager.instance.Item_2_number[itemIndex];
+                break;
         }
 
-        bool isChecked = ScrollViewGenerator.instance.item_check[itemIndex];
-
-        if (targetImage != null)
-        {
-            targetImage.SetActive(!isChecked);
-        }
+        lock_image.SetActive(!discovered);
     }
 }

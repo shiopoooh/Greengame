@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6624381833706845293}
   - component: {fileID: 2504778418765075266}
   - component: {fileID: 6669491186694294469}
-  - component: {fileID: 9155463100074232620}
+  - component: {fileID: 8476467849548793562}
   m_Layer: 5
   m_Name: 1
   m_TagString: Untagged
@@ -123,8 +123,20 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2504778418765075266}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
---- !u!114 &9155463100074232620
+      m_Calls:
+      - m_Target: {fileID: 8476467849548793562}
+        m_TargetAssemblyTypeName: ItemVisibilityController, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &8476467849548793562
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -136,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d84dfd67baaf4ee299d8cf1b6b1911b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemVisibilityController
-  targetImage: {fileID: 6143689035315507244}
+  lock_image: {fileID: 6143689035315507244}
 --- !u!1 &5360594421044987280
 GameObject:
   m_ObjectHideFlags: 0
@@ -202,10 +214,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: "a\u3042"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb7653bd8fa85414a9680e3df67c210c, type: 2}
+  m_sharedMaterial: {fileID: -7894737746826317005, guid: cb7653bd8fa85414a9680e3df67c210c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -291,7 +303,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8297050548389157651
 RectTransform:
   m_ObjectHideFlags: 0

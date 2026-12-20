@@ -1,114 +1,77 @@
-using System.Collections.Generic;
+
 using UnityEngine;
-using TMPro;
 
 public class ScrollViewGenerator : MonoBehaviour
 {
-    [Header("Prefab Settings")]
-    [SerializeField] private GameObject itemPrefab;
+    [SerializeField]private ItemDetailController detailController;
 
-    [Header("Scroll View Content")]
-    [SerializeField] private RectTransform content;
 
-    [Header("生成する名前")]
-    [SerializeField] private List<string> itemNames = new List<string>();
-
-    public bool[] item_check;
-
-    public static ScrollViewGenerator instance = null;
-
-    private void Awake()
-    {
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(this.gameObject);
-        }
-        else
-        {
-            Destroy(this.gameObject);
-            return;
-        }
-    }
-
-        private void FindContent()
-{
-    GameObject contentObject =
-    GameObject.FindGameObjectWithTag("ScrollViewContent");
-
-    if (contentObject != null)
-    {
-        content = contentObject.GetComponent<RectTransform>();
-    }
-    else
-    {
-        content = null;
-    }
-}
-
+    [SerializeField] private GameObject prefab;
+    [SerializeField] private Transform content;
 
     private void Start()
     {
-        GenerateItems();
-    }
-    private void Update()
-    {
-        GenerateItems();
-        FindContent();
-    }
-
-        private void GenerateItems()
-    {
-        if (content == null)
+        if (ItemDataManager.instance.Item_number[0])
         {
-            return;
+            Item_0_Generate();
         }
-
-        if (itemPrefab == null || content == null)
+        else if (ItemDataManager.instance.Item_number[1])
         {
-            return;
+            Item_1_Generate();
         }
-
-        // 既存の子オブジェクトを削除
-        foreach (Transform child in content)
+        else if (ItemDataManager.instance.Item_number[2])
         {
-            Destroy(child.gameObject);
+            Item_2_Generate();
         }
-
-        // 名前の数だけPrefabを生成
-        for (int i = 0; i < itemNames.Count; i++)
+        else if (ItemDataManager.instance.Item_number[3])
         {
-            GameObject newItem = Instantiate(
-                itemPrefab,
-                content,
-                false
-            );
-
-            // ItemVisibilityControllerに番号を設定
-            ItemVisibilityController visibility =
-                newItem.GetComponent<ItemVisibilityController>();
-
-            if (visibility != null)
-            {
-                visibility.SetItemIndex(i);
-            }
-
-            // Prefab内のTextMeshProを取得
-            TMP_Text itemText = newItem.GetComponentInChildren<TMP_Text>(true);
-
-            if (itemText != null)
-            {
-                itemText.text = itemNames[i];
-            }
-            else
-            {
-                Debug.LogWarning("Prefab内にTextMeshProが見つかりません。");
-            }
+            Item_0_Generate();
+            Item_1_Generate();
+            Item_2_Generate();
         }
     }
 
-    public void item_checker()
+    private void CreateItem(int type, int index, string itemName)
     {
-        
+        GameObject obj = Instantiate(prefab, content);
+
+        // TextMeshProの文字を変更
+        TMPro.TextMeshProUGUI text =
+            obj.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+
+        text.text = itemName;
+
+        // オブジェクト名を変更
+        obj.name = itemName;
+
+        // 発見状態を設定
+        ItemVisibilityController controller =
+            obj.GetComponent<ItemVisibilityController>();
+
+        controller.Initialize(type, index);
+    }
+
+    private void Item_0_Generate()
+    {
+        for (int i = 0; i < ItemDataManager.instance.Item_0_number.Length; i++)
+        {
+            CreateItem(0, i, ItemDataManager.instance.Item_0_name[i]);
+        }
+    }
+
+    private void Item_1_Generate()
+    {
+        for (int i = 0; i < ItemDataManager.instance.Item_1_number.Length; i++)
+        {
+            CreateItem(1, i, ItemDataManager.instance.Item_1_name[i]);
+        }
+    }
+
+    private void Item_2_Generate()
+    {
+        for (int i = 0; i < ItemDataManager.instance.Item_2_number.Length; i++)
+        {
+            CreateItem(2, i, ItemDataManager.instance.Item_2_name[i]);
+        }
     }
 }
