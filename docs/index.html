@@ -71,9 +71,9 @@
             codeUrl: buildUrl + "/docs.wasm",
             streamingAssetsUrl: "StreamingAssets",
             companyName: "DefaultCompany",
-            productName: "game",
-            productVersion: "1.0",
-            showBanner: showUnityBanner
+        productName: { { { JSON.stringify(PRODUCT_NAME) } } },
+        productVersion: { { { JSON.stringify(PRODUCT_VERSION) } } },
+        showBanner: showUnityBanner
         };
 
         function showUnityBanner(message, type) {
